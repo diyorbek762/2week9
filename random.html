@@ -1,0 +1,1334 @@
+<!-- Saver App PRD -->
+# UX/UI Design Prompt for Saver App
+Create a modern, minimalist Web App design for a personal "saver" application that stores:
+- Links/URLs with notes
+- Code snippets with syntax highlighting  
+- Notes (markdown)
+- Passwords (encrypted)
+## Pages
+1. Dashboard (overview / quick add)
+2. Links page (grid/list of saved URLs with search)
+3. Codes page (code snippets with language filter)
+4. Notes page (markdown notes list)
+5. Passwords page (vault with master password protection)
+## Design Requirements
+### Layout
+- Clean sidebar navigation (collapsible on mobile)
+- Main content area with cards
+- Quick-add floating action button (FAB) in corner
+### Color Palette
+- Dark mode by default (developer-friendly)
+- Accent color: #6366f1 (indigo)
+- Code syntax theme: One Dark or similar
+- Card backgrounds: #1e1e1e / #2d2d2d
+### Typography
+- Font: JetBrains Mono for code
+- Font: Inter or system sans-serif for UI
+- Clear hierarchy with sizes
+### Key UI Elements
+- Search bar with auto-suggestions dropdown
+- Tag chips for filtering
+- Type filter tabs (All / Links / Codes / Notes / Passwords)
+- Card components showing:
+  - Title, preview, tags, date
+  - Type indicator badge (color-coded)
+  - Quick actions (copy, delete, edit)
+### Search UX
+- Search input in header (⌘K shortcut)
+- As-you-type suggestions with highlighted matches
+- Recent searches
+- Filter by clicking on tags in suggestions
+### Add/Edit Modal
+- Slide-in panel or modal
+- Type selector (Link/Note/Code/Password tabs)
+- Title, content (URL/note/code), notes field, tags input
+- For codes: language dropdown
+- Save with ⌘Enter
+### Passwords Page Security
+- Lock screen requiring master password to access
+- Password visibility toggle (show/hide)
+- Copy button (clears clipboard after 30s)
+- No autocomplete, no browser password save
+### Responsive
+- Desktop: sidebar + content
+- Mobile: bottom navigation bar
+- Touch-friendly tap targets (44px min)
+## Security-First Visual Cues
+- Lock icon for passwords page
+- "Encrypted" badge on passwords
+- Clear indication that data is stored locally
+- No external analytics or tracking elements visible
+## Interactions & Animations
+- Smooth page transitions
+- Subtle hover effects on cards
+- Toast notifications for actions (saved, copied, deleted)
+- Loading states for sync operations
+
+<!-- Design System -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vault - Saver Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "surface-container-highest": "#353534",
+                    "primary-fixed": "#e1e0ff",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-container": "#d97721",
+                    "on-primary-container": "#0d0096",
+                    "on-background": "#e5e2e1",
+                    "outline": "#908fa0",
+                    "error": "#ffb4ab",
+                    "tertiary": "#ffb783",
+                    "surface-container-low": "#1c1b1b",
+                    "on-primary": "#1000a9",
+                    "on-tertiary-fixed-variant": "#703700",
+                    "on-secondary-fixed": "#13144a",
+                    "on-surface-variant": "#c7c4d7",
+                    "surface-tint": "#c0c1ff",
+                    "on-secondary": "#292a60",
+                    "error-container": "#93000a",
+                    "inverse-on-surface": "#313030",
+                    "secondary-container": "#42447b",
+                    "on-surface": "#e5e2e1",
+                    "secondary": "#c0c1ff",
+                    "surface-container-high": "#2a2a2a",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "on-error": "#690005",
+                    "on-secondary-fixed-variant": "#404178",
+                    "primary": "#c0c1ff",
+                    "outline-variant": "#464554",
+                    "on-primary-fixed": "#07006c",
+                    "secondary-fixed": "#e1e0ff",
+                    "background": "#131313",
+                    "inverse-surface": "#e5e2e1",
+                    "on-secondary-container": "#b2b3f2",
+                    "surface-dim": "#131313",
+                    "on-tertiary": "#4f2500",
+                    "surface-variant": "#353534",
+                    "primary-container": "#8083ff",
+                    "surface": "#131313",
+                    "inverse-primary": "#494bd6",
+                    "surface-container": "#201f1f",
+                    "tertiary-fixed": "#ffdcc5",
+                    "on-tertiary-fixed": "#301400",
+                    "tertiary-fixed-dim": "#ffb783",
+                    "surface-bright": "#393939",
+                    "on-tertiary-container": "#452000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["JetBrains Mono"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-[#131313]">
+<div class="flex items-center justify-between px-6 py-4 w-full max-w-xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-indigo-400">lock</span>
+<h1 class="text-xl font-bold text-[#e5e2e1] font-['Inter'] tracking-tight">Vault</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#e5e2e1]/60 hover:bg-[#201f1f] transition-colors p-2 rounded-lg active:scale-95">
+<span class="material-symbols-outlined">search</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/20">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="portrait of a professional man with a clean minimalist background, soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDieI4ukqG8lTlt45FQL8Lqx45DXDjP2HH7O8mreMdAnuSV9Ank3nM1N7IuH2WEnc3L_rUa9yYnbWF5a1OIHzoK8o_86GLLoGL4-RvJ1Bw2lOFsGJ3posMFVIN7eePt-kEJoMLPLRFL_98ZA89qZdILdmzMeDz056tdpMRcpSMJ9nC_w3CLMfcNtN8nUflxalDjf9QYK41zMMPMrcAzd7CDlZ4v8wn1djhjspV3KS4bLhgjFapzNgyexFKdGtoVcQXehy1CiHC3h-FV"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-xl mx-auto px-6 space-y-8 mt-4">
+<!-- Search Bar Persistent -->
+<div class="relative">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline/50 text-sm">search</span>
+</div>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder-on-surface-variant/40 focus:ring-1 focus:ring-primary/50 font-body transition-all" placeholder="Search your vault..." type="text"/>
+</div>
+<!-- Quick Stats Overview (Bento Inspired) -->
+<section>
+<div class="flex justify-between items-end mb-4">
+<h2 class="text-sm font-label uppercase tracking-widest text-on-surface-variant/60">Overview</h2>
+<span class="text-[10px] font-label text-primary">Live Sync Active</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container p-5 rounded-xl flex flex-col justify-between aspect-square">
+<span class="material-symbols-outlined text-primary mb-4">link</span>
+<div>
+<div class="text-3xl font-bold font-headline">24</div>
+<div class="text-xs font-label text-on-surface-variant/60 uppercase">Saved Links</div>
+</div>
+</div>
+<div class="grid grid-rows-2 gap-3">
+<div class="bg-surface-container-high p-4 rounded-xl flex items-center justify-between">
+<div>
+<div class="text-xl font-bold font-headline">12</div>
+<div class="text-[10px] font-label text-on-surface-variant/60 uppercase">Snippets</div>
+</div>
+<span class="material-symbols-outlined text-indigo-300">code</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center justify-between">
+<div>
+<div class="text-xl font-bold font-headline">08</div>
+<div class="text-[10px] font-label text-on-surface-variant/60 uppercase">Private Notes</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/40">description</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Activity List -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="text-sm font-label uppercase tracking-widest text-on-surface-variant/60">Recent Activity</h2>
+<button class="text-xs text-primary font-medium">View All</button>
+</div>
+<div class="space-y-3">
+<!-- Card: Link -->
+<div class="bg-surface-container p-4 rounded-xl flex items-start gap-4 transition-all hover:bg-surface-container-high active:scale-[0.98]">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-indigo-400">link</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-sm font-semibold truncate pr-2">Design System Inspiration</h3>
+<span class="text-[10px] font-label text-on-surface-variant/40 shrink-0">2m ago</span>
+</div>
+<p class="text-xs text-on-surface-variant/70 mt-1 truncate">https://linear.app/method/design-system</p>
+<div class="mt-3 flex gap-2">
+<span class="bg-surface-container-highest px-2 py-0.5 rounded-sm text-[9px] font-label text-on-surface-variant">DESIGN</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded-sm text-[9px] font-label text-on-surface-variant">WEB</span>
+</div>
+</div>
+</div>
+<!-- Card: Code -->
+<div class="bg-surface-container p-4 rounded-xl flex flex-col gap-3 transition-all hover:bg-surface-container-high active:scale-[0.98]">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-indigo-300">code</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-sm font-semibold truncate pr-2">Tailwind Config (Dark Mode)</h3>
+<span class="text-[10px] font-label text-on-surface-variant/40 shrink-0">1h ago</span>
+</div>
+<p class="text-xs text-on-surface-variant/70 mt-1">Config for the sovereign vault theme...</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3 overflow-hidden">
+<code class="text-[11px] font-label text-indigo-200/80 block leading-relaxed">
+                            darkMode: "class",<br/>
+                            theme: { extend: { ... } }
+                        </code>
+</div>
+</div>
+<!-- Card: Note -->
+<div class="bg-surface-container p-4 rounded-xl flex items-start gap-4 transition-all hover:bg-surface-container-high active:scale-[0.98]">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant/40">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-sm font-semibold truncate pr-2">Meeting Notes - Project X</h3>
+<span class="text-[10px] font-label text-on-surface-variant/40 shrink-0">Yesterday</span>
+</div>
+<p class="text-xs text-on-surface-variant/70 mt-1 line-clamp-2">Ensure all containers use the 20% ghost border for accessibility focus states...</p>
+<div class="mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="text-[10px] font-label text-primary uppercase">Encrypted</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-gradient-to-br from-[#c0c1ff] to-[#8083ff] text-white rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform z-50">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'wght' 500;">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-40 flex justify-around items-center px-4 pb-8">
+<div class="bg-[#201f1f]/80 backdrop-blur-xl fixed bottom-4 left-1/2 -translate-x-1/2 w-[90%] rounded-full max-w-md shadow-[0_24px_40px_rgba(229,226,225,0.08)] flex justify-between items-center p-2">
+<!-- Active Home/Dashboard -->
+<a class="flex items-center justify-center bg-gradient-to-br from-[#c0c1ff] to-[#8083ff] text-white rounded-full p-3 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+</a>
+<!-- Links -->
+<a class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">link</span>
+</a>
+<!-- Code -->
+<a class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">code</span>
+</a>
+<!-- Notes -->
+<a class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+</a>
+<!-- Settings/Vault -->
+<a class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">lock</span>
+</a>
+</div>
+</nav>
+</body></html>
+
+<!-- Dashboard -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "secondary-fixed-dim": "#c0c1ff",
+                  "surface-container-highest": "#353534",
+                  "primary-fixed": "#e1e0ff",
+                  "surface-container-lowest": "#0e0e0e",
+                  "on-error-container": "#ffdad6",
+                  "tertiary-container": "#d97721",
+                  "on-primary-container": "#0d0096",
+                  "on-background": "#e5e2e1",
+                  "outline": "#908fa0",
+                  "error": "#ffb4ab",
+                  "tertiary": "#ffb783",
+                  "surface-container-low": "#1c1b1b",
+                  "on-primary": "#1000a9",
+                  "on-tertiary-fixed-variant": "#703700",
+                  "on-secondary-fixed": "#13144a",
+                  "on-surface-variant": "#c7c4d7",
+                  "surface-tint": "#c0c1ff",
+                  "on-secondary": "#292a60",
+                  "error-container": "#93000a",
+                  "inverse-on-surface": "#313030",
+                  "secondary-container": "#42447b",
+                  "on-surface": "#e5e2e1",
+                  "secondary": "#c0c1ff",
+                  "surface-container-high": "#2a2a2a",
+                  "primary-fixed-dim": "#c0c1ff",
+                  "on-primary-fixed-variant": "#2f2ebe",
+                  "on-error": "#690005",
+                  "on-secondary-fixed-variant": "#404178",
+                  "primary": "#c0c1ff",
+                  "outline-variant": "#464554",
+                  "on-primary-fixed": "#07006c",
+                  "secondary-fixed": "#e1e0ff",
+                  "background": "#131313",
+                  "inverse-surface": "#e5e2e1",
+                  "on-secondary-container": "#b2b3f2",
+                  "surface-dim": "#131313",
+                  "on-tertiary": "#4f2500",
+                  "surface-variant": "#353534",
+                  "primary-container": "#8083ff",
+                  "surface": "#131313",
+                  "inverse-primary": "#494bd6",
+                  "surface-container": "#201f1f",
+                  "tertiary-fixed": "#ffdcc5",
+                  "on-tertiary-fixed": "#301400",
+                  "tertiary-fixed-dim": "#ffb783",
+                  "surface-bright": "#393939",
+                  "on-tertiary-container": "#452000"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.25rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "fontFamily": {
+                  "headline": ["Inter"],
+                  "body": ["Inter"],
+                  "label": ["JetBrains Mono"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .one-dark-bg { background-color: #282c34; }
+    .syntax-keyword { color: #c678dd; }
+    .syntax-func { color: #61afef; }
+    .syntax-string { color: #98c379; }
+    .syntax-comment { color: #5c6370; font-style: italic; }
+    .syntax-const { color: #d19a66; }
+    .syntax-operator { color: #56b6c2; }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-[#131313] dark:bg-[#131313] z-50">
+<div class="flex items-center justify-between px-6 py-4 w-full max-w-xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-indigo-400">lock</span>
+<h1 class="text-xl font-bold text-[#e5e2e1] font-['Inter'] tracking-tight">Vault</h1>
+</div>
+<button class="hover:bg-[#201f1f] transition-colors active:scale-95 transition-transform p-2 rounded-lg">
+<span class="material-symbols-outlined text-indigo-400">search</span>
+</button>
+</div>
+</header>
+<main class="max-w-xl mx-auto px-6">
+<!-- Editorial Header Section -->
+<section class="py-8">
+<div class="flex items-baseline justify-between">
+<h2 class="text-4xl font-bold font-headline tracking-tighter text-on-surface">Stored <span class="text-primary italic">Codes</span></h2>
+<span class="font-label text-xs text-primary bg-surface-container-highest px-2 py-1 rounded-sm">V2.4.0</span>
+</div>
+<p class="mt-2 text-on-surface-variant font-body text-sm leading-relaxed max-w-[80%]">
+        Securely encrypted fragments of logic and structural blueprints for rapid deployment.
+      </p>
+</section>
+<!-- Language Filter Tabs -->
+<nav class="flex gap-2 overflow-x-auto pb-6 no-scrollbar">
+<button class="flex-shrink-0 px-4 py-2 bg-gradient-to-br from-[#c0c1ff] to-[#8083ff] text-on-primary font-label text-[10px] uppercase tracking-widest rounded-full">All</button>
+<button class="flex-shrink-0 px-4 py-2 bg-surface-container-low text-on-surface-variant font-label text-[10px] uppercase tracking-widest rounded-full hover:bg-surface-container transition-colors">JavaScript</button>
+<button class="flex-shrink-0 px-4 py-2 bg-surface-container-low text-on-surface-variant font-label text-[10px] uppercase tracking-widest rounded-full hover:bg-surface-container transition-colors">Python</button>
+<button class="flex-shrink-0 px-4 py-2 bg-surface-container-low text-on-surface-variant font-label text-[10px] uppercase tracking-widest rounded-full hover:bg-surface-container transition-colors">Rust</button>
+<button class="flex-shrink-0 px-4 py-2 bg-surface-container-low text-on-surface-variant font-label text-[10px] uppercase tracking-widest rounded-full hover:bg-surface-container transition-colors">Go</button>
+</nav>
+<!-- Code Snippets List -->
+<div class="space-y-6">
+<!-- Snippet Card 1 -->
+<article class="group bg-surface-container-low rounded-xl overflow-hidden active:scale-[0.98] transition-transform duration-200">
+<div class="p-5">
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label text-[10px] text-primary-fixed-dim uppercase tracking-wider">JavaScript</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant/30"></span>
+<span class="font-label text-[10px] text-on-surface-variant/60">2 mins ago</span>
+</div>
+<h3 class="text-lg font-semibold font-headline text-on-surface tracking-tight">Auth Middleware Logic</h3>
+</div>
+<button class="bg-surface-container-high text-primary p-2.5 rounded-full active:scale-90 transition-all hover:bg-primary hover:text-on-primary">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+</div>
+<!-- Code Preview One Dark -->
+<div class="one-dark-bg p-4 rounded-lg font-label text-xs leading-relaxed overflow-x-auto border border-outline-variant/10">
+<pre class="text-[#abb2bf]"><span class="syntax-keyword">const</span> <span class="syntax-func">validateToken</span> = (<span class="syntax-const">req</span>, <span class="syntax-const">res</span>, <span class="syntax-const">next</span>) =&gt; {
+  <span class="syntax-keyword">const</span> authHeader = <span class="syntax-const">req</span>.headers[<span class="syntax-string">'authorization'</span>];
+  <span class="syntax-keyword">if</span> (!authHeader) <span class="syntax-keyword">return</span> <span class="syntax-const">res</span>.<span class="syntax-func">status</span>(<span class="syntax-const">401</span>).<span class="syntax-func">send</span>();
+  <span class="syntax-comment">// logic for jwt verification...</span>
+};</pre>
+</div>
+</div>
+</article>
+<!-- Snippet Card 2 -->
+<article class="group bg-surface-container-low rounded-xl overflow-hidden active:scale-[0.98] transition-transform duration-200">
+<div class="p-5">
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label text-[10px] text-primary-fixed-dim uppercase tracking-wider">Python</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant/30"></span>
+<span class="font-label text-[10px] text-on-surface-variant/60">1 hour ago</span>
+</div>
+<h3 class="text-lg font-semibold font-headline text-on-surface tracking-tight">Data Normalizer Hook</h3>
+</div>
+<button class="bg-surface-container-high text-primary p-2.5 rounded-full active:scale-90 transition-all hover:bg-primary hover:text-on-primary">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+</div>
+<div class="one-dark-bg p-4 rounded-lg font-label text-xs leading-relaxed overflow-x-auto border border-outline-variant/10">
+<pre class="text-[#abb2bf]"><span class="syntax-keyword">def</span> <span class="syntax-func">normalize_payload</span>(data: dict) -&gt; dict:
+    <span class="syntax-comment"># Strip sensitive PII fields</span>
+    keys_to_remove = [<span class="syntax-string">'password'</span>, <span class="syntax-string">'ssn'</span>]
+    <span class="syntax-keyword">return</span> {k: v <span class="syntax-keyword">for</span> k, v <span class="syntax-keyword">in</span> data.<span class="syntax-func">items</span>() 
+            <span class="syntax-keyword">if</span> k <span class="syntax-keyword">not in</span> keys_to_remove}</pre>
+</div>
+</div>
+</article>
+<!-- Snippet Card 3 (Bento Style) -->
+<article class="bg-surface-container-low rounded-xl overflow-hidden">
+<div class="grid grid-cols-5 gap-0">
+<div class="col-span-3 p-5">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label text-[10px] text-primary-fixed-dim uppercase tracking-wider">Rust</span>
+</div>
+<h3 class="text-lg font-semibold font-headline text-on-surface tracking-tight mb-2">Memory-Safe Mutex</h3>
+<p class="text-on-surface-variant text-xs leading-tight">Implementation of a custom wrapping mutex for thread-safe access.</p>
+</div>
+<div class="col-span-2 relative bg-surface-container h-full min-h-[120px]">
+<div class="absolute inset-0 flex items-center justify-center opacity-40 mix-blend-overlay">
+<span class="material-symbols-outlined text-6xl text-primary">code</span>
+</div>
+<div class="absolute inset-0 p-4 flex flex-col justify-between">
+<div class="flex justify-end">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">encrypted</span>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-2 rounded-lg font-label text-[10px] uppercase tracking-widest active:scale-95 transition-transform">
+                Open Block
+              </button>
+</div>
+</div>
+</div>
+</article>
+<!-- Snippet Card 4 -->
+<article class="group bg-surface-container-low rounded-xl overflow-hidden active:scale-[0.98] transition-transform duration-200">
+<div class="p-5">
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label text-[10px] text-primary-fixed-dim uppercase tracking-wider">Go</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant/30"></span>
+<span class="font-label text-[10px] text-on-surface-variant/60">Yesterday</span>
+</div>
+<h3 class="text-lg font-semibold font-headline text-on-surface tracking-tight">S3 Bucket Sync</h3>
+</div>
+<button class="bg-surface-container-high text-primary p-2.5 rounded-full active:scale-90 transition-all hover:bg-primary hover:text-on-primary">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+</div>
+<div class="one-dark-bg p-4 rounded-lg font-label text-xs leading-relaxed overflow-x-auto border border-outline-variant/10">
+<pre class="text-[#abb2bf]"><span class="syntax-keyword">func</span> <span class="syntax-func">SyncData</span>(ctx context.Context) <span class="syntax-keyword">error</span> {
+    uploader := s3manager.<span class="syntax-func">NewUploader</span>(sess)
+    _, err := uploader.<span class="syntax-func">Upload</span>(&amp;s3manager.UploadInput{
+        Bucket: aws.<span class="syntax-func">String</span>(<span class="syntax-string">"vault-storage"</span>),
+        Key:    aws.<span class="syntax-func">String</span>(<span class="syntax-string">"backup.zip"</span>),
+    })
+    <span class="syntax-keyword">return</span> err
+}</pre>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-8">
+<div class="bg-[#201f1f]/80 backdrop-blur-xl fixed bottom-4 left-1/2 -translate-x-1/2 w-[90%] rounded-full max-w-md shadow-[0_24px_40px_rgba(229,226,225,0.08)] flex justify-around items-center py-2 px-2">
+<a class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+</a>
+<a class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">link</span>
+</a>
+<a class="flex items-center justify-center bg-gradient-to-br from-[#c0c1ff] to-[#8083ff] text-white rounded-full p-3 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">code</span>
+</a>
+<a class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+</a>
+<a class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">lock</span>
+</a>
+</div>
+</nav>
+</body></html>
+
+<!-- Codes -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "surface-container-highest": "#353534",
+                    "primary-fixed": "#e1e0ff",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-container": "#d97721",
+                    "on-primary-container": "#0d0096",
+                    "on-background": "#e5e2e1",
+                    "outline": "#908fa0",
+                    "error": "#ffb4ab",
+                    "tertiary": "#ffb783",
+                    "surface-container-low": "#1c1b1b",
+                    "on-primary": "#1000a9",
+                    "on-tertiary-fixed-variant": "#703700",
+                    "on-secondary-fixed": "#13144a",
+                    "on-surface-variant": "#c7c4d7",
+                    "surface-tint": "#c0c1ff",
+                    "on-secondary": "#292a60",
+                    "error-container": "#93000a",
+                    "inverse-on-surface": "#313030",
+                    "secondary-container": "#42447b",
+                    "on-surface": "#e5e2e1",
+                    "secondary": "#c0c1ff",
+                    "surface-container-high": "#2a2a2a",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "on-error": "#690005",
+                    "on-secondary-fixed-variant": "#404178",
+                    "primary": "#c0c1ff",
+                    "outline-variant": "#464554",
+                    "on-primary-fixed": "#07006c",
+                    "secondary-fixed": "#e1e0ff",
+                    "background": "#131313",
+                    "inverse-surface": "#e5e2e1",
+                    "on-secondary-container": "#b2b3f2",
+                    "surface-dim": "#131313",
+                    "on-tertiary": "#4f2500",
+                    "surface-variant": "#353534",
+                    "primary-container": "#8083ff",
+                    "surface": "#131313",
+                    "inverse-primary": "#494bd6",
+                    "surface-container": "#201f1f",
+                    "tertiary-fixed": "#ffdcc5",
+                    "on-tertiary-fixed": "#301400",
+                    "tertiary-fixed-dim": "#ffb783",
+                    "surface-bright": "#393939",
+                    "on-tertiary-container": "#452000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Space Grotesk"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-[#131313] dark:bg-[#131313] z-50">
+<div class="flex items-center justify-between px-6 py-4 w-full max-w-xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-indigo-400" data-icon="lock">lock</span>
+<h1 class="text-xl font-bold text-[#e5e2e1] font-['Inter'] tracking-tight">Vault</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-[#201f1f] transition-colors p-2 rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[#e5e2e1]/60" data-icon="search">search</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-xl mx-auto px-6 pb-32">
+<!-- Search & Filter Section -->
+<section class="mt-4 mb-8">
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline-variant/60" data-icon="search">search</span>
+</div>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-outline-variant/60 focus:ring-1 focus:ring-primary transition-all font-label" placeholder="Search your vault..." type="text"/>
+</div>
+<div class="flex gap-2 mt-6 overflow-x-auto custom-scrollbar pb-2">
+<button class="px-5 py-2 rounded-full bg-gradient-to-br from-primary to-primary-container text-on-primary-container font-label text-sm font-medium whitespace-nowrap">All Links</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label text-sm hover:bg-surface-container-highest transition-colors whitespace-nowrap">Work</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label text-sm hover:bg-surface-container-highest transition-colors whitespace-nowrap">Inspiration</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label text-sm hover:bg-surface-container-highest transition-colors whitespace-nowrap">Learning</button>
+<button class="px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label text-sm hover:bg-surface-container-highest transition-colors whitespace-nowrap">Finance</button>
+</div>
+</section>
+<!-- Bento Grid View -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Featured Card (Asymmetric) -->
+<div class="bg-surface-container-low rounded-xl p-6 relative overflow-hidden group hover:bg-surface-container transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="h-10 w-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="language">language</span>
+</div>
+<div class="bg-surface-container-highest px-3 py-1 rounded-sm">
+<span class="font-['JetBrains_Mono'] text-[10px] text-primary uppercase tracking-widest">Encrypted</span>
+</div>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-1">Modern UI Design Trends 2024</h3>
+<p class="font-['JetBrains_Mono'] text-xs text-primary/60 mb-3">uxcollective.com</p>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4">A deep dive into neo-brutalism and the return of high-fidelity depth in mobile interfaces.</p>
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] font-['JetBrains_Mono'] px-2 py-0.5 bg-surface-container-high rounded-sm text-outline-variant">#Design</span>
+<span class="text-[10px] font-['JetBrains_Mono'] px-2 py-0.5 bg-surface-container-high rounded-sm text-outline-variant">#Trends</span>
+</div>
+</div>
+<!-- Standard Cards -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low rounded-xl p-5 hover:bg-surface-container transition-all">
+<div class="flex items-center gap-3 mb-3">
+<div class="h-8 w-8 rounded bg-[#1a73e8]/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#1a73e8] text-sm" data-icon="cloud">cloud</span>
+</div>
+<span class="font-['JetBrains_Mono'] text-[10px] text-outline-variant uppercase">3m ago</span>
+</div>
+<h4 class="font-bold text-on-surface text-sm line-clamp-2 mb-2">Tailwind CSS Documentation</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2 opacity-70">Utility-first CSS framework guide.</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-5 hover:bg-surface-container transition-all">
+<div class="flex items-center gap-3 mb-3">
+<div class="h-8 w-8 rounded bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="code">code</span>
+</div>
+<span class="font-['JetBrains_Mono'] text-[10px] text-outline-variant uppercase">1h ago</span>
+</div>
+<h4 class="font-bold text-on-surface text-sm line-clamp-2 mb-2">React Server Components</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2 opacity-70">Technical overview of RSC architecture.</p>
+</div>
+</div>
+<!-- List item style for variety -->
+<div class="bg-surface-container-low rounded-xl p-4 flex items-center gap-4 hover:bg-surface-container transition-all">
+<div class="h-12 w-12 shrink-0 rounded-xl bg-surface-container-high overflow-hidden">
+<img alt="Visual Identity" class="h-full w-full object-cover" data-alt="Abstract vibrant gradient mesh with deep purple and indigo tones, high-end digital art style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6jple0O6et8S5rb9TyavcwDZ6HbTU1HEQyDB-H-NmsXdoCrfrYGd1R2G26o8YVQJ5Qxq_GO7lfmeVLfbsbgUn39oVvd1Ys6AeDFtJQEAUX4knNn7ld_EpmhzzgBXdYwWSuHPXyGubTfyQKcZf-UbnXdXrzbVC0m49YRUz6TLTQkA6iXBlcwxnuOcF9tVebaP38-vM7wsmzU_6Li86AITEz29sL9oPb17fcyl31QwB4EVHL7tKDapU7JUGt-UXlQvc2gkzX3Rpx_vJ"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface truncate">High-End Brand Identity</h4>
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="more_vert">more_vert</span>
+</div>
+<div class="flex items-center gap-2">
+<p class="font-['JetBrains_Mono'] text-[10px] text-primary/60">behance.net</p>
+<div class="h-1 w-1 rounded-full bg-outline-variant/30"></div>
+<span class="text-[10px] text-on-surface-variant font-['JetBrains_Mono'] uppercase">Inspiration</span>
+</div>
+</div>
+</div>
+<!-- Another Grid Pair -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low rounded-xl p-5 hover:bg-surface-container transition-all">
+<div class="flex items-center gap-3 mb-3">
+<div class="h-8 w-8 rounded bg-error/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-sm" data-icon="terminal">terminal</span>
+</div>
+<span class="font-['JetBrains_Mono'] text-[10px] text-outline-variant uppercase">2d ago</span>
+</div>
+<h4 class="font-bold text-on-surface text-sm line-clamp-2 mb-2">Rust Memory Management</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2 opacity-70">Ownership and borrowing notes.</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-5 hover:bg-surface-container transition-all">
+<div class="flex items-center gap-3 mb-3">
+<div class="h-8 w-8 rounded bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="account_balance">account_balance</span>
+</div>
+<span class="font-['JetBrains_Mono'] text-[10px] text-outline-variant uppercase">4d ago</span>
+</div>
+<h4 class="font-bold text-on-surface text-sm line-clamp-2 mb-2">Portfolio Strategy 2024</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2 opacity-70">Asset allocation for high-yield.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-28 right-8 h-16 w-16 rounded-full bg-gradient-to-br from-primary to-primary-container text-on-primary-container shadow-2xl flex items-center justify-center active:scale-90 transition-transform z-50">
+<span class="material-symbols-outlined text-3xl" data-icon="add" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-8">
+<div class="bg-[#201f1f]/80 backdrop-blur-xl fixed bottom-4 left-1/2 -translate-x-1/2 w-[90%] rounded-full max-w-md shadow-[0_24px_40px_rgba(229,226,225,0.08)] flex justify-between items-center px-6 py-3">
+<button class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+</button>
+<button class="flex items-center justify-center bg-gradient-to-br from-[#c0c1ff] to-[#8083ff] text-white rounded-full p-3 active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="link" style="font-variation-settings: 'FILL' 1;">link</span>
+</button>
+<button class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+</button>
+<button class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</button>
+<button class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</button>
+</div>
+</nav>
+</body></html>
+
+<!-- Links -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "surface-container-highest": "#353534",
+                        "primary-fixed": "#e1e0ff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-container": "#d97721",
+                        "on-primary-container": "#0d0096",
+                        "on-background": "#e5e2e1",
+                        "outline": "#908fa0",
+                        "error": "#ffb4ab",
+                        "tertiary": "#ffb783",
+                        "surface-container-low": "#1c1b1b",
+                        "on-primary": "#1000a9",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "on-secondary-fixed": "#13144a",
+                        "on-surface-variant": "#c7c4d7",
+                        "surface-tint": "#c0c1ff",
+                        "on-secondary": "#292a60",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#313030",
+                        "secondary-container": "#42447b",
+                        "on-surface": "#e5e2e1",
+                        "secondary": "#c0c1ff",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#404178",
+                        "primary": "#c0c1ff",
+                        "outline-variant": "#464554",
+                        "on-primary-fixed": "#07006c",
+                        "secondary-fixed": "#e1e0ff",
+                        "background": "#131313",
+                        "inverse-surface": "#e5e2e1",
+                        "on-secondary-container": "#b2b3f2",
+                        "surface-dim": "#131313",
+                        "on-tertiary": "#4f2500",
+                        "surface-variant": "#353534",
+                        "primary-container": "#8083ff",
+                        "surface": "#131313",
+                        "inverse-primary": "#494bd6",
+                        "surface-container": "#201f1f",
+                        "tertiary-fixed": "#ffdcc5",
+                        "on-tertiary-fixed": "#301400",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "surface-bright": "#393939",
+                        "on-tertiary-container": "#452000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["JetBrains Mono"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-[#1c1b1b] z-40">
+<div class="flex items-center justify-between px-6 py-4 w-full max-w-xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-indigo-400" data-icon="lock">lock</span>
+<h1 class="text-xl font-bold text-[#e5e2e1] font-['Inter'] tracking-tight">Vault</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-indigo-400 hover:bg-[#201f1f] transition-colors p-2 rounded-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-xl mx-auto px-6 pt-6 pb-32">
+<!-- Section Header -->
+<div class="mb-8">
+<h2 class="text-3xl font-bold text-on-surface mb-2 tracking-tight">Sovereign Notes</h2>
+<p class="text-on-surface-variant font-label text-sm opacity-60 uppercase tracking-widest">Encrypted Storage / Archive</p>
+</div>
+<!-- Tag Filter Scroll -->
+<div class="flex gap-3 overflow-x-auto pb-6 no-scrollbar">
+<button class="whitespace-nowrap px-4 py-2 bg-gradient-to-br from-[#c0c1ff] to-[#8083ff] text-white rounded-xl font-label text-xs uppercase tracking-widest transition-all">All Notes</button>
+<button class="whitespace-nowrap px-4 py-2 bg-surface-container text-on-surface-variant rounded-xl font-label text-xs uppercase tracking-widest hover:bg-surface-container-high transition-all">#finance</button>
+<button class="whitespace-nowrap px-4 py-2 bg-surface-container text-on-surface-variant rounded-xl font-label text-xs uppercase tracking-widest hover:bg-surface-container-high transition-all">#strategy</button>
+<button class="whitespace-nowrap px-4 py-2 bg-surface-container text-on-surface-variant rounded-xl font-label text-xs uppercase tracking-widest hover:bg-surface-container-high transition-all">#personal</button>
+<button class="whitespace-nowrap px-4 py-2 bg-surface-container text-on-surface-variant rounded-xl font-label text-xs uppercase tracking-widest hover:bg-surface-container-high transition-all">#archived</button>
+</div>
+<!-- Notes Grid/List -->
+<div class="space-y-4">
+<!-- Note Card 1 -->
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container transition-colors group relative cursor-pointer active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-3">
+<h3 class="text-lg font-semibold text-on-surface">Quarterly Investment Thesis</h3>
+<span class="font-label text-[10px] text-indigo-400 bg-surface-container-highest px-2 py-1 rounded-sm">ENCRYPTED</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4 line-clamp-2">The focus for Q4 shifts heavily towards decentralised infrastructure and sovereign wealth protection strategies. Key assets include...</p>
+<div class="flex items-center justify-between">
+<span class="font-label text-[10px] text-on-surface-variant/40">2023.10.24 — 14:32</span>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-on-surface-variant/40 text-sm" data-icon="sell">sell</span>
+<span class="font-label text-[10px] text-on-surface-variant/40">finance</span>
+</div>
+</div>
+</div>
+<!-- Note Card 2 -->
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container transition-colors group relative cursor-pointer active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-3">
+<h3 class="text-lg font-semibold text-on-surface">Cold Storage Access Protocol</h3>
+<span class="font-label text-[10px] text-indigo-400 bg-surface-container-highest px-2 py-1 rounded-sm">SYSTEM</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4 line-clamp-2">Ensure the secondary hardware key is stored in the physical vault. Never access the interface through a public network...</p>
+<div class="flex items-center justify-between">
+<span class="font-label text-[10px] text-on-surface-variant/40">2023.09.12 — 09:15</span>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-on-surface-variant/40 text-sm" data-icon="sell">sell</span>
+<span class="font-label text-[10px] text-on-surface-variant/40">strategy</span>
+</div>
+</div>
+</div>
+<!-- Note Card 3 -->
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container transition-colors group relative cursor-pointer active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-3">
+<h3 class="text-lg font-semibold text-on-surface">Book Summary: Sovereign Individual</h3>
+<span class="font-label text-[10px] text-on-surface-variant/40 bg-surface-container-highest px-2 py-1 rounded-sm">DRAFT</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4 line-clamp-2">Notes on the transition from the industrial to the information age. The concept of competitive governance and digital jurisdictions...</p>
+<div class="flex items-center justify-between">
+<span class="font-label text-[10px] text-on-surface-variant/40">2023.08.05 — 21:04</span>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-on-surface-variant/40 text-sm" data-icon="sell">sell</span>
+<span class="font-label text-[10px] text-on-surface-variant/40">personal</span>
+</div>
+</div>
+</div>
+<!-- Note Card 4 -->
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container transition-colors group relative cursor-pointer active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-3">
+<h3 class="text-lg font-semibold text-on-surface">Monthly Security Audit</h3>
+<span class="font-label text-[10px] text-indigo-400 bg-surface-container-highest px-2 py-1 rounded-sm">ENCRYPTED</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4 line-clamp-2">All primary keys rotated. Physical backups confirmed at secure locations. Biometric access logs reviewed and cleared...</p>
+<div class="flex items-center justify-between">
+<span class="font-label text-[10px] text-on-surface-variant/40">2023.07.29 — 11:45</span>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-on-surface-variant/40 text-sm" data-icon="sell">sell</span>
+<span class="font-label text-[10px] text-on-surface-variant/40">strategy</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-gradient-to-br from-[#c0c1ff] to-[#8083ff] text-white rounded-full flex items-center justify-center shadow-[0_12px_24px_rgba(128,131,255,0.3)] z-50 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-8">
+<div class="bg-[#201f1f]/80 backdrop-blur-xl fixed bottom-4 left-1/2 -translate-x-1/2 w-[90%] rounded-full max-w-md flex justify-around items-center p-2 shadow-[0_24px_40px_rgba(229,226,225,0.08)]">
+<a class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+</a>
+<a class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="link">link</span>
+</a>
+<a class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+</a>
+<a class="flex items-center justify-center bg-gradient-to-br from-[#c0c1ff] to-[#8083ff] text-white rounded-full p-3 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</a>
+<a class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</a>
+</div>
+</nav>
+<!-- Custom Styling for "No-Line" adherence and smooth transitions -->
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>
+
+<!-- Notes -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vault - Saver</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "surface-container-highest": "#353534",
+                    "primary-fixed": "#e1e0ff",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-container": "#d97721",
+                    "on-primary-container": "#0d0096",
+                    "on-background": "#e5e2e1",
+                    "outline": "#908fa0",
+                    "error": "#ffb4ab",
+                    "tertiary": "#ffb783",
+                    "surface-container-low": "#1c1b1b",
+                    "on-primary": "#1000a9",
+                    "on-tertiary-fixed-variant": "#703700",
+                    "on-secondary-fixed": "#13144a",
+                    "on-surface-variant": "#c7c4d7",
+                    "surface-tint": "#c0c1ff",
+                    "on-secondary": "#292a60",
+                    "error-container": "#93000a",
+                    "inverse-on-surface": "#313030",
+                    "secondary-container": "#42447b",
+                    "on-surface": "#e5e2e1",
+                    "secondary": "#c0c1ff",
+                    "surface-container-high": "#2a2a2a",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "on-error": "#690005",
+                    "on-secondary-fixed-variant": "#404178",
+                    "primary": "#c0c1ff",
+                    "outline-variant": "#464554",
+                    "on-primary-fixed": "#07006c",
+                    "secondary-fixed": "#e1e0ff",
+                    "background": "#131313",
+                    "inverse-surface": "#e5e2e1",
+                    "on-secondary-container": "#b2b3f2",
+                    "surface-dim": "#131313",
+                    "on-tertiary": "#4f2500",
+                    "surface-variant": "#353534",
+                    "primary-container": "#8083ff",
+                    "surface": "#131313",
+                    "inverse-primary": "#494bd6",
+                    "surface-container": "#201f1f",
+                    "tertiary-fixed": "#ffdcc5",
+                    "on-tertiary-fixed": "#301400",
+                    "tertiary-fixed-dim": "#ffb783",
+                    "surface-bright": "#393939",
+                    "on-tertiary-container": "#452000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["JetBrains Mono"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .security-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(229, 226, 225, 0.1);
+            transition: all 0.2s ease;
+        }
+        .security-dot.filled {
+            background-color: #c0c1ff;
+            box-shadow: 0 0 12px #8083ff;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation Anchor (from JSON) -->
+<header class="w-full top-0 sticky bg-[#1c1b1b] z-50">
+<div class="flex items-center justify-between px-6 py-4 w-full max-w-xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-indigo-400">lock</span>
+<span class="text-xl font-bold text-[#e5e2e1] font-['Inter'] tracking-tight">Vault</span>
+</div>
+<button class="hover:bg-[#201f1f] transition-colors p-2 rounded-full active:scale-95">
+<span class="material-symbols-outlined text-[#e5e2e1]/60">search</span>
+</button>
+</div>
+</header>
+<main class="max-w-xl mx-auto px-6 pt-8 pb-32">
+<!-- INITIAL STATE: LOCKED (Visual Overlay Simulation) -->
+<section class="flex flex-col items-center justify-center min-h-[618px] space-y-12" id="auth-screen">
+<div class="text-center space-y-4">
+<div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-surface-container mb-6 shadow-2xl">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'wght' 200;">lock</span>
+</div>
+<h1 class="text-2xl font-semibold font-headline">Identity Required</h1>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest">Sovereign Vault Layer 01</p>
+</div>
+<!-- PIN Indicators -->
+<div class="flex gap-6">
+<div class="security-dot filled"></div>
+<div class="security-dot filled"></div>
+<div class="security-dot"></div>
+<div class="security-dot"></div>
+</div>
+<!-- Numeric Keypad -->
+<div class="grid grid-cols-3 gap-6 w-full max-w-[280px]">
+<!-- Row 1 -->
+<button class="h-16 w-16 rounded-full flex items-center justify-center text-xl font-label hover:bg-surface-container active:scale-90 transition-all">1</button>
+<button class="h-16 w-16 rounded-full flex items-center justify-center text-xl font-label hover:bg-surface-container active:scale-90 transition-all">2</button>
+<button class="h-16 w-16 rounded-full flex items-center justify-center text-xl font-label hover:bg-surface-container active:scale-90 transition-all">3</button>
+<!-- Row 2 -->
+<button class="h-16 w-16 rounded-full flex items-center justify-center text-xl font-label hover:bg-surface-container active:scale-90 transition-all">4</button>
+<button class="h-16 w-16 rounded-full flex items-center justify-center text-xl font-label hover:bg-surface-container active:scale-90 transition-all">5</button>
+<button class="h-16 w-16 rounded-full flex items-center justify-center text-xl font-label hover:bg-surface-container active:scale-90 transition-all">6</button>
+<!-- Row 3 -->
+<button class="h-16 w-16 rounded-full flex items-center justify-center text-xl font-label hover:bg-surface-container active:scale-90 transition-all">7</button>
+<button class="h-16 w-16 rounded-full flex items-center justify-center text-xl font-label hover:bg-surface-container active:scale-90 transition-all">8</button>
+<button class="h-16 w-16 rounded-full flex items-center justify-center text-xl font-label hover:bg-surface-container active:scale-90 transition-all">9</button>
+<!-- Row 4 -->
+<button class="h-16 w-16 rounded-full flex items-center justify-center text-primary active:scale-90 transition-all">
+<span class="material-symbols-outlined">fingerprint</span>
+</button>
+<button class="h-16 w-16 rounded-full flex items-center justify-center text-xl font-label hover:bg-surface-container active:scale-90 transition-all">0</button>
+<button class="h-16 w-16 rounded-full flex items-center justify-center text-on-surface-variant active:scale-90 transition-all">
+<span class="material-symbols-outlined">backspace</span>
+</button>
+</div>
+</section>
+<!-- UNLOCKED STATE: ACCOUNTS (Displayed below for design showcase) -->
+<section class="mt-20 space-y-8" id="vault-content">
+<div class="flex items-center justify-between border-b border-outline-variant/20 pb-4">
+<h2 class="text-lg font-semibold font-headline">Secure Assets</h2>
+<span class="text-[10px] font-label text-primary px-3 py-1 bg-primary/10 rounded-full">AES-256 ACTIVE</span>
+</div>
+<div class="grid gap-4">
+<!-- Account Card: GitHub -->
+<div class="bg-surface-container-low rounded-xl p-5 hover:bg-surface-container transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">terminal</span>
+</div>
+<div>
+<h3 class="font-semibold text-[#e5e2e1]">GitHub</h3>
+<p class="text-sm text-on-surface-variant font-label">dev_ops_primary</p>
+</div>
+</div>
+<span class="text-[9px] font-label bg-surface-container-highest text-on-surface-variant px-2 py-1 rounded-sm uppercase tracking-tighter">Encrypted</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest/50 p-3 rounded-lg border border-outline-variant/10">
+<div class="flex-1 flex gap-1 items-center">
+<span class="block w-2 h-2 rounded-full bg-on-surface/20"></span>
+<span class="block w-2 h-2 rounded-full bg-on-surface/20"></span>
+<span class="block w-2 h-2 rounded-full bg-on-surface/20"></span>
+<span class="block w-2 h-2 rounded-full bg-on-surface/20"></span>
+<span class="block w-2 h-2 rounded-full bg-on-surface/20"></span>
+<span class="block w-2 h-2 rounded-full bg-on-surface/20"></span>
+<span class="block w-2 h-2 rounded-full bg-on-surface/20"></span>
+<span class="block w-2 h-2 rounded-full bg-on-surface/20"></span>
+</div>
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Account Card: AWS -->
+<div class="bg-surface-container-low rounded-xl p-5 hover:bg-surface-container transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">cloud</span>
+</div>
+<div>
+<h3 class="font-semibold text-[#e5e2e1]">AWS Console</h3>
+<p class="text-sm text-on-surface-variant font-label">admin@saver.app</p>
+</div>
+</div>
+<span class="text-[9px] font-label bg-surface-container-highest text-on-surface-variant px-2 py-1 rounded-sm uppercase tracking-tighter">Encrypted</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest/50 p-3 rounded-lg border border-outline-variant/10">
+<div class="flex-1 font-label text-sm text-on-surface-variant tracking-widest truncate">
+                            k8s-prod-master-key-v12
+                        </div>
+<button class="p-1 text-primary">
+<span class="material-symbols-outlined text-lg">visibility_off</span>
+</button>
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Account Card: Figma -->
+<div class="bg-surface-container-low rounded-xl p-5 hover:bg-surface-container transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">draw</span>
+</div>
+<div>
+<h3 class="font-semibold text-[#e5e2e1]">Figma</h3>
+<p class="text-sm text-on-surface-variant font-label">design@studio.xyz</p>
+</div>
+</div>
+<span class="text-[9px] font-label bg-surface-container-highest text-on-surface-variant px-2 py-1 rounded-sm uppercase tracking-tighter">Encrypted</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest/50 p-3 rounded-lg border border-outline-variant/10">
+<div class="flex-1 flex gap-1 items-center">
+<span class="block w-2 h-2 rounded-full bg-on-surface/20"></span>
+<span class="block w-2 h-2 rounded-full bg-on-surface/20"></span>
+<span class="block w-2 h-2 rounded-full bg-on-surface/20"></span>
+<span class="block w-2 h-2 rounded-full bg-on-surface/20"></span>
+<span class="block w-2 h-2 rounded-full bg-on-surface/20"></span>
+</div>
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">visibility</span>
+</button>
+<button class="p-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bento Security Stats -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col justify-between h-32">
+<span class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Strength Score</span>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-bold font-headline text-primary">94</span>
+<span class="text-xs font-label text-on-surface-variant mb-1">/100</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col justify-between h-32 border-l-2 border-primary">
+<span class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Compromise Check</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm font-semibold">0 Leaks</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-28 right-8 w-14 h-14 bg-gradient-to-br from-[#c0c1ff] to-[#8083ff] text-white rounded-full flex items-center justify-center shadow-2xl active:scale-90 transition-all z-50">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+<!-- Bottom Navigation Shell (from JSON) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-8">
+<div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[90%] rounded-full max-w-md bg-[#201f1f]/80 backdrop-blur-xl flex justify-around items-center p-2 shadow-[0_24px_40px_rgba(229,226,225,0.08)]">
+<button class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">dashboard</span>
+</button>
+<button class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">link</span>
+</button>
+<button class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">code</span>
+</button>
+<button class="flex items-center justify-center text-[#e5e2e1]/40 p-3 hover:text-[#e5e2e1] transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">description</span>
+</button>
+<button class="flex items-center justify-center bg-gradient-to-br from-[#c0c1ff] to-[#8083ff] text-white rounded-full p-3 active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lock</span>
+</button>
+</div>
+</nav>
+</body></html>
